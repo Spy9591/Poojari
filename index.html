@@ -1,80 +1,1014 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="kn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Poojari Weds Pushpa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#14050b">
+<title>ಪೂಜಾರಿ &amp; ಪುಷ್ಪ | ನಿಶ್ಚಿತಾರ್ಥ ಮತ್ತು ವಿವಾಹ ಆಮಂತ್ರಣ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-body{
-    margin:0;
-    font-family:Georgia, serif;
-    background:linear-gradient(135deg,#fff5e6,#ffe4e1);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
+:root {
+  --bg-dark: #14050b;
+  --wine-deep: #240914;
+  --wine-rich: #421124;
+  --champagne: #ebd3a3;
+  --gold: #c99e56;
+  --ivory: #fbf7f0;
+  --glass-dark: rgba(20, 5, 11, 0.68);
+  --glass-card: rgba(24, 6, 14, 0.56);
+  --glass-border: rgba(235, 211, 163, 0.30);
 }
 
-.card{
-    background:white;
-    max-width:700px;
-    padding:40px;
-    border-radius:20px;
-    text-align:center;
-    box-shadow:0 0 20px rgba(0,0,0,.15);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-h1{
-    color:#b22222;
-    font-size:40px;
+html {
+  background-color: #0b0206;
 }
 
-h2{
-    color:#8b0000;
+body {
+  font-family: 'Noto Sans Kannada', sans-serif;
+  background-color: transparent;
+  color: var(--ivory);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  max-width: 460px;
+  min-height: 100vh;
+  margin: 0 auto;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+  position: relative;
 }
 
-button{
-    background:#b22222;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:30px;
-    cursor:pointer;
-    font-size:16px;
+/* FIXED GENTLY-BLURRED 1ST PHOTO BACKGROUND (CLEARLY VISIBLE BEHIND DARK THEME) */
+.fixed-bg-layer {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 460px;
+  height: 100vh;
+  z-index: -2;
+  overflow: hidden;
+  background: #14050b;
 }
 
-#msg{
-    margin-top:20px;
-    font-size:18px;
-    color:#8b0000;
+.fixed-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(5px) brightness(0.76);
+  transform: scale(1.04);
+  display: block;
+}
+
+.fixed-bg-tint {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 460px;
+  height: 100vh;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 6, 14, 0.34) 0%,
+    rgba(36, 9, 20, 0.44) 50%,
+    rgba(16, 4, 9, 0.58) 100%
+  );
+  pointer-events: none;
+}
+
+/* FIRST PAGE / WELCOME OVERLAY (WAITS UNTIL BUTTON CLICKED) */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  max-width: 460px;
+  margin: 0 auto;
+  z-index: 999;
+  background: rgba(18, 4, 10, 0.32);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 22px;
+  color: var(--ivory);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.welcome-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-box {
+  border: 1px solid rgba(235, 211, 163, 0.38);
+  border-radius: 26px;
+  padding: 36px 20px;
+  background: rgba(20, 5, 11, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.welcome-eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--champagne);
+  margin-bottom: 12px;
+}
+
+.welcome-names {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #fffaf0;
+  margin-bottom: 10px;
+}
+
+.welcome-sub {
+  font-size: 13.5px;
+  color: rgba(251, 247, 240, 0.88);
+  margin-bottom: 24px;
+  line-height: 1.75;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--champagne);
+  background: linear-gradient(135deg, #ebd3a3, #c99e56);
+  color: #14050b;
+  font-family: 'Noto Sans Kannada', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(201, 158, 86, 0.35);
+  animation: pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* FADED-OUT PRE-WEDDING SHOOT COMING SOON BUTTON */
+.coming-soon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px dashed rgba(235, 211, 163, 0.38);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(235, 211, 163, 0.62);
+  font-family: 'Noto Sans Kannada', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  opacity: 0.55;
+  cursor: not-allowed;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* AMBIENT FLOATING HEADER */
+.topbar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 432px;
+  z-index: 100;
+  padding: 10px 18px;
+  background: var(--glass-dark);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.brand {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand span {
+  color: var(--champagne);
+}
+
+/* SCROLLING HERO OVER GENTLY-BLURRED PHOTO */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 82px 16px 44px;
+  color: var(--ivory);
+  position: relative;
+}
+
+.hero-content {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(20, 5, 11, 0.60);
+  border: 1px solid rgba(235, 211, 163, 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--champagne);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+/* FULL UNCROPPED HERO PHOTO IN MOBILE VIEW */
+.hero-photo-frame {
+  width: 100%;
+  margin: 0 auto 22px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(235, 211, 163, 0.42);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+  background: rgba(20, 5, 11, 0.55);
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fffaf0;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero h1 .ampersand {
+  display: block;
+  font-size: 22px;
+  color: var(--champagne);
+  margin: 4px 0;
+  font-weight: 400;
+}
+
+.hero-subtitle {
+  margin: 16px auto 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.85;
+  color: rgba(251, 247, 240, 0.94);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  padding: 0 6px;
+}
+
+.hero-meta-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--glass-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+.meta-item {
+  text-align: center;
+}
+
+.meta-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--champagne);
+  margin-bottom: 3px;
+}
+
+.meta-value {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.meta-divider {
+  width: 56px;
+  height: 1px;
+  background: rgba(235, 211, 163, 0.28);
+}
+
+.coming-soon-wrap {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+/* TRANSLUCENT DARK SECTIONS SCROLLING OVER PHOTO */
+.section {
+  width: 100%;
+  padding: 52px 16px;
+  text-align: center;
+  position: relative;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--champagne);
+  margin-bottom: 10px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.section h2 {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #fffaf0;
+  line-height: 1.3;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.85);
+}
+
+.gold-line {
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+  margin: 16px auto;
+}
+
+.story-copy {
+  margin: 0 auto;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: rgba(251, 247, 240, 0.94);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  padding: 0 4px;
+}
+
+/* DARK GLASSMORPHIC BENTO CARDS SCROLLING OVER PHOTO */
+.bento-grid {
+  margin: 28px auto 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.bento-card {
+  background: var(--glass-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 24px 18px;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+}
+
+.bento-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+  background: rgba(235, 211, 163, 0.14);
+  border: 1px solid rgba(235, 211, 163, 0.25);
+  color: var(--champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.bento-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--champagne);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.bento-card h3 {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fffaf0;
+  margin-bottom: 5px;
+}
+
+.bento-card p {
+  font-size: 13.5px;
+  color: rgba(251, 247, 240, 0.88);
+  line-height: 1.65;
+}
+
+.coming-soon-pill-glass {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px dashed rgba(235, 211, 163, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(235, 211, 163, 0.6);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.58;
+}
+
+/* FULL UNCROPPED PHOTO SLIDESHOW OVER BACKGROUND */
+.gallery-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-container {
+  margin: 26px auto 0;
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(235, 211, 163, 0.34);
+  background: rgba(20, 5, 11, 0.68);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.slide {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  animation: fadeSlide 0.6s ease;
+}
+
+.slide.active {
+  display: flex;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.slide-caption-bar {
+  background: rgba(20, 5, 11, 0.82);
+  padding: 16px 16px 18px;
+  text-align: center;
+  border-top: 1px solid rgba(235, 211, 163, 0.22);
+}
+
+.slide-tag {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--champagne);
+  margin-bottom: 4px;
+}
+
+.slide-caption {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.gallery-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px auto 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+.arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 211, 163, 0.38);
+  background: transparent;
+  color: var(--champagne);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(235, 211, 163, 0.32);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.dot.active {
+  width: 22px;
+  background: var(--champagne);
+}
+
+/* NOTE OF GRATITUDE DARK WINE GLASS CARD */
+.gratitude-card {
+  position: relative;
+  background: rgba(36, 9, 20, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ivory);
+  border-radius: 26px;
+  padding: 46px 20px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(235, 211, 163, 0.32);
+}
+
+.gratitude-card::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(235, 211, 163, 0.22);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.gratitude-card h2 {
+  color: var(--champagne);
+  font-size: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.gratitude-card p {
+  margin: 16px auto 0;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(251, 247, 240, 0.92);
+  position: relative;
+  z-index: 1;
+}
+
+.signature {
+  margin-top: 24px !important;
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 19px !important;
+  color: var(--champagne) !important;
+}
+
+/* TRANSLUCENT DARK FOOTER OVER PHOTO */
+footer {
+  background: rgba(14, 3, 8, 0.74);
+  backdrop-filter: blur(10px);
+  color: var(--champagne);
+  padding: 44px 20px 60px;
+  text-align: center;
+  border-top: 1px solid rgba(235, 211, 163, 0.22);
+}
+
+footer h2 {
+  font-family: 'Noto Serif Kannada', serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--ivory);
+  margin: 10px 0;
+}
+
+footer p {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(235, 211, 163, 0.78);
 }
 </style>
 </head>
+
 <body>
 
-<div class="card">
-    <h2>💐 Wedding Invitation 💐</h2>
+<!-- FIXED LIGHT-BLURRED 1ST PHOTO BACKGROUND -->
+<div class="fixed-bg-layer" aria-hidden="true">
+  <img src="assets/images/Poojari1.JPG" alt="">
+</div>
+<div class="fixed-bg-tint" aria-hidden="true"></div>
 
-    <h1>Poojari ❤️ Pushpa</h1>
+<!-- FIRST PAGE / WELCOME OVERLAY (WAITS UNTIL BUTTON CLICKED) -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-box">
+    <div class="welcome-eyebrow">✦ ಪ್ರೀತಿಯ ಸವಿ ನೆನಪುಗಳು ✦</div>
+    <div class="welcome-names">ಪೂಜಾರಿ &amp; ಪುಷ್ಪ</div>
+    <p class="welcome-sub">ಮಧುರ ಸಂಗೀತದೊಂದಿಗೆ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಸುಂದರ ಕ್ಷಣಗಳನ್ನು ಕಣ್ತುಂಬಿಕೊಳ್ಳಿ</p>
 
-    <p>Together with our families,<br>
-    we invite you to celebrate our special day.</p>
-
-    <p><strong>Date:</strong> Coming Soon</p>
-    <p><strong>Venue:</strong> Coming Soon</p>
-
-    <button onclick="showMessage()">View Blessings</button>
-
-    <div id="msg"></div>
+    <div class="welcome-actions">
+      <button type="button" class="enter-btn" id="enterBtn">✦ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳನ್ನು ನೋಡಿ ✦</button>
+      <button type="button" class="coming-soon-btn" disabled aria-disabled="true">
+        ✨ ಪ್ರೀ-ವೆಡ್ಡಿಂಗ್ ಶೂಟ್ ಶೀಘ್ರದಲ್ಲೇ...
+      </button>
+    </div>
+  </div>
 </div>
 
-<script>
-function showMessage() {
-    document.getElementById('msg').innerHTML =
-    "🙏 Thank you for your love and blessings. We look forward to celebrating with you. 🙏";
-}
-</script>
+<header class="topbar">
+  <div class="brand">ಪೂಜಾರಿ <span>&amp;</span> ಪುಷ್ಪ</div>
+</header>
 
+<!-- BACKGROUND MUSIC -->
+<audio id="weddingSong" src="assets/music/Rmayana.mp3" loop playsinline preload="auto"></audio>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge-pill">✦ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು ✦</div>
+
+    <div class="hero-photo-frame">
+      <img src="assets/images/Poojari1.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ">
+    </div>
+
+    <h1>
+      ಪೂಜಾರಿ
+      <span class="ampersand">&amp;</span>
+      ಪುಷ್ಪ
+    </h1>
+
+    <p class="hero-subtitle">
+      ಎರಡು ಹೃದಯಗಳು, ಒಂದು ಭರವಸೆ, ಮತ್ತು ಶಾಶ್ವತ ಪ್ರೀತಿಯ ಆರಂಭ.<br>
+      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಮಧುರ ನೆನಪುಗಳು ಮತ್ತು ಮುಂದಿನ ಶುಭ ವಿವಾಹದ ಸಂಭ್ರಮ.
+    </p>
+
+    <div class="hero-meta-card">
+      <div class="meta-item">
+        <span class="meta-label">ಶುಭ ಬಂಧ</span>
+        <span class="meta-value">ನಿಶ್ಚಿತಾರ್ಥ ಸಂಪನ್ನ</span>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <span class="meta-label">ಶುಭ ವಿವಾಹ ದಿನಾಂಕ</span>
+        <span class="meta-value">17 ಫೆಬ್ರವರಿ 2027</span>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <span class="meta-label">ವಿವಾಹ ಮುಹೂರ್ತ</span>
+        <span class="meta-value">ಬೆಳಿಗ್ಗೆ 10:09 – 11:57</span>
+      </div>
+    </div>
+
+    <!-- FADED-OUT PRE-WEDDING SHOOT COMING SOON BUTTON -->
+    <div class="coming-soon-wrap">
+      <button type="button" class="coming-soon-btn" disabled aria-disabled="true">
+        ✨ ಪ್ರೀ-ವೆಡ್ಡಿಂಗ್ ಶೂಟ್ ಶೀಘ್ರದಲ್ಲೇ...
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- OUR ENGAGEMENT STORY & UPCOMING MARRIAGE -->
+<section class="section">
+  <span class="section-eyebrow">ಶಾಶ್ವತ ಬಂಧದ ಆರಂಭ</span>
+  <h2>ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣಗಳು</h2>
+  <div class="gold-line"></div>
+
+  <p class="story-copy">
+    ನಮ್ಮ ಕುಟುಂಬದವರ ಪ್ರೀತಿ ಹಾಗೂ ಹಿರಿಯರ ಆಶೀರ್ವಾದದ ನಡುವೆ,
+    ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿರುವ ಪವಿತ್ರ ಭರವಸೆಯೊಂದಿಗೆ ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥವು
+    ಸಂಭ್ರಮದಿಂದ ನೆರವೇರಿತು. ಈಗ ನಮ್ಮ ಮುಂದಿನ ಶುಭ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕಾಗಿ
+    ಪ್ರೀತಿಯಿಂದ ಎದುರು ನೋಡುತ್ತಿದ್ದೇವೆ.
+  </p>
+
+  <!-- BENTO MILESTONE CARDS (RING EXCHANGE EXCLUDED) -->
+  <div class="bento-grid">
+    <div class="bento-card">
+      <div class="bento-icon">❤️</div>
+      <div class="bento-label">ನವ ಜೋಡಿ</div>
+      <h3>ಪೂಜಾರಿ &amp; ಪುಷ್ಪ</h3>
+      <p>ಪ್ರೀತಿ ಮತ್ತು ಜೀವನಪರ್ಯಂತದ ಒಡನಾಟದಲ್ಲಿ ಒಂದಾದ ಎರಡು ಜೀವಗಳು.</p>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-icon">✦</div>
+      <div class="bento-label">ಮಧುರ ಘಟ್ಟ</div>
+      <h3>ನಿಶ್ಚಿತಾರ್ಥ ಸಂಭ್ರಮ</h3>
+      <p>ಹಿರಿಯರ ಆಶೀರ್ವಾದ ಮತ್ತು ಕುಟುಂಬದವರ ಸಮ್ಮುಖದಲ್ಲಿ ನೆರವೇರಿದ ಶುಭ ಸಮಾರಂಭ.</p>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-icon">◷</div>
+      <div class="bento-label">ಮದುವೆಯ ದಿನಾಂಕ &amp; ಸಮಯ</div>
+      <h3>17 ಫೆಬ್ರವರಿ 2027</h3>
+      <p>ಬೆಳಿಗ್ಗೆ 10:09 – 11:57 ಶುಭ ವಿವಾಹ ಮುಹೂರ್ತ</p>
+    </div>
+
+    <div class="bento-card">
+      <div class="bento-icon">📸</div>
+      <div class="bento-label">ಮುಂದಿನ ವಿಶೇಷ</div>
+      <h3>ಪ್ರೀ-ವೆಡ್ಡಿಂಗ್ ಶೂಟ್</h3>
+      <p>ನಮ್ಮ ಪ್ರೀತಿಯ ಹೊಸ ಪಯಣದ ಸುಂದರ ಕ್ಷಣಗಳು ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿವೆ.</p>
+      <span class="coming-soon-pill-glass">✨ ಪ್ರೀ-ವೆಡ್ಡಿಂಗ್ ಶೂಟ್ ಶೀಘ್ರದಲ್ಲೇ...</span>
+    </div>
+  </div>
+</section>
+
+<!-- FULL UNCROPPED PHOTO SLIDESHOW -->
+<section class="gallery-wrapper">
+  <div class="section" id="gallery">
+    <span class="section-eyebrow">ಮಧುರ ನೆನಪುಗಳು</span>
+    <h2>ಪ್ರೀತಿ ಮತ್ತು ನಗುವಿನ ಚಿತ್ರಗಳು</h2>
+    <div class="gold-line"></div>
+
+    <p class="story-copy">
+      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥ ಸಮಾರಂಭದ ಅವಿಸ್ಮರಣೀಯ ಕ್ಷಣಗಳು — ಎಂದೆಂದಿಗೂ ಹೃದಯದಲ್ಲಿ ಉಳಿಯುವ ನೆನಪುಗಳು.
+    </p>
+
+    <div class="gallery-container">
+      <div class="slideshow">
+
+        <div class="slide active">
+          <img src="assets/images/Poojari1.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 1">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 01</span>
+            <div class="slide-caption">ಶಾಶ್ವತ ಪಯಣದ ಆರಂಭ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari2.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 2">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 02</span>
+            <div class="slide-caption">ಎರಡು ಹೃದಯಗಳು, ಒಂದೇ ಭರವಸೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari3.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 3">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 03</span>
+            <div class="slide-caption">ವಿಧಿ ಬರೆದ ಸುಂದರ ಬಂಧ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari4.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 4">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 04</span>
+            <div class="slide-caption">ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿ</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="gallery-controls">
+        <button class="arrow" id="prevSlide" aria-label="ಹಿಂದಿನ ಚಿತ್ರ">‹</button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow" id="nextSlide" aria-label="ಮುಂದಿನ ಚಿತ್ರ">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRATITUDE & BLESSINGS -->
+<section class="section">
+  <div class="gratitude-card">
+    <span class="section-eyebrow">ಕೃತಜ್ಞತಾ ಪೂರ್ವಕವಾಗಿ</span>
+    <h2>ನಿಮ್ಮ ಆಶೀರ್ವಾದಗಳಿಗೆ ಧನ್ಯವಾದಗಳು</h2>
+    <div class="gold-line"></div>
+
+    <p>
+      ನಮ್ಮ ಕುಟುಂಬಸ್ಥರು ಮತ್ತು ಆತ್ಮೀಯ ಸ್ನೇಹಿತರ ಪ್ರೀತಿ, ಹಾರೈಕೆ ಹಾಗೂ ಉಪಸ್ಥಿತಿಯಿಂದ
+      ನಮ್ಮ ನಿಶ್ಚಿತಾರ್ಥವು ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಯಿತು. ಮುಂಬರುವ ನಮ್ಮ ಶುಭ ವಿವಾಹಕ್ಕೂ
+      ತಮ್ಮೆಲ್ಲರ ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದ ಸದಾ ನಮ್ಮೊಂದಿಗಿರಲಿ.
+    </p>
+
+    <p class="signature">
+      ಪ್ರೀತಿ ಮತ್ತು ಕೃತಜ್ಞತೆಗಳೊಂದಿಗೆ, ಪೂಜಾರಿ &amp; ಪುಷ್ಪ
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span class="section-eyebrow">ಶುಭ ವಿವಾಹ • 17 ಫೆಬ್ರವರಿ 2027</span>
+  <h2>ಪೂಜಾರಿ &amp; ಪುಷ್ಪ</h2>
+  <p>ಎರಡು ಜೀವಗಳು, ಒಂದೇ ಪಯಣ • ಪ್ರೀತಿಯಿಂದ ಸೆರೆಹಿಡಿದ ಕ್ಷಣಗಳು</p>
+</footer>
+
+<script>
+// ----------------------------------
+// PHOTO SLIDESHOW (4 PHOTOS)
+// ----------------------------------
+const slides = Array.from(document.querySelectorAll(".slide"));
+const dotsContainer = document.getElementById("dots");
+
+let currentSlide = 0;
+let galleryTimer;
+
+slides.forEach((slide, index) => {
+  const dot = document.createElement("button");
+  dot.className = "dot" + (index === 0 ? " active" : "");
+  dot.type = "button";
+  dot.setAttribute("aria-label", "ಚಿತ್ರ " + (index + 1));
+
+  dot.addEventListener("click", () => showSlide(index));
+  dotsContainer.appendChild(dot);
+});
+
+const dots = Array.from(dotsContainer.children);
+
+function showSlide(index) {
+  currentSlide = (index + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === currentSlide);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === currentSlide);
+  });
+
+  restartGallery();
+}
+
+function restartGallery() {
+  clearInterval(galleryTimer);
+
+  galleryTimer = setInterval(() => {
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === currentSlide);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentSlide);
+    });
+  }, 3500);
+}
+
+document.getElementById("prevSlide").addEventListener("click", () => {
+  showSlide(currentSlide - 1);
+});
+
+document.getElementById("nextSlide").addEventListener("click", () => {
+  showSlide(currentSlide + 1);
+});
+
+restartGallery();
+
+// ----------------------------------
+// BUTTER-SMOOTH SUB-PIXEL AUTO-SCROLL
+// ----------------------------------
+let autoScroll = false;
+let lastTime = 0;
+let exactScrollY = 0;
+const scrollSpeed = 65;
+
+function scrollStep(timestamp) {
+  if (!autoScroll) return;
+  if (!lastTime) {
+    lastTime = timestamp;
+    exactScrollY = window.scrollY;
+  }
+
+  const delta = Math.min((timestamp - lastTime) / 1000, 0.05);
+  lastTime = timestamp;
+
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  if (exactScrollY >= maxScroll - 1) {
+    autoScroll = false;
+    return;
+  }
+
+  exactScrollY += scrollSpeed * delta;
+  window.scrollTo(0, exactScrollY);
+  requestAnimationFrame(scrollStep);
+}
+
+function startScroll() {
+  if (autoScroll) return;
+  autoScroll = true;
+  lastTime = 0;
+  exactScrollY = window.scrollY;
+  requestAnimationFrame(scrollStep);
+}
+
+window.addEventListener("wheel", () => {
+  autoScroll = false;
+}, { passive: true });
+
+window.addEventListener("touchmove", () => {
+  autoScroll = false;
+}, { passive: true });
+
+// ----------------------------------
+// WAIT UNTIL USER CLICKS BUTTON -> PLAY SONG & START SCROLL
+// ----------------------------------
+const song = document.getElementById("weddingSong");
+const welcomeOverlay = document.getElementById("welcomeOverlay");
+const enterBtn = document.getElementById("enterBtn");
+
+function startExperience(e) {
+  if (e) e.preventDefault();
+
+  welcomeOverlay.classList.add("hidden");
+  startScroll();
+
+  song.muted = false;
+  song.volume = 1.0;
+  song.play().catch(() => {});
+}
+
+enterBtn.addEventListener("click", startExperience);
+enterBtn.addEventListener("touchend", startExperience);
+</script>
 </body>
 </html>
