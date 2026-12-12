@@ -555,8 +555,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin: 18px auto 0;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: 999px;
   background: var(--glass-card);
   backdrop-filter: blur(10px);
@@ -564,8 +565,9 @@ body {
 }
 
 .arrow {
-  width: 36px;
-  height: 36px;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid rgba(235, 211, 163, 0.38);
   background: transparent;
@@ -577,24 +579,42 @@ body {
   justify-content: center;
 }
 
+.dots-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.slide-counter {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: var(--champagne);
+  font-weight: 500;
+}
+
 .dots {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .dot {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   border: 0;
   border-radius: 999px;
-  background: rgba(235, 211, 163, 0.32);
+  background: rgba(235, 211, 163, 0.30);
   cursor: pointer;
   transition: all 0.35s ease;
 }
 
 .dot.active {
-  width: 22px;
+  width: 14px;
   background: var(--champagne);
 }
 
@@ -732,7 +752,7 @@ footer p {
       <div class="meta-divider"></div>
       <div class="meta-item">
         <span class="meta-label">ಶುಭ ವಿವಾಹ ದಿನಾಂಕ</span>
-        <span class="meta-value">17 ಫೆಬ್ರವರಿ 2027</span>
+        <span class="meta-value">18 ಫೆಬ್ರವರಿ 2027</span>
       </div>
       <div class="meta-divider"></div>
       <div class="meta-item">
@@ -782,7 +802,7 @@ footer p {
     <div class="bento-card">
       <div class="bento-icon">◷</div>
       <div class="bento-label">ಮದುವೆಯ ದಿನಾಂಕ &amp; ಸಮಯ</div>
-      <h3>17 ಫೆಬ್ರವರಿ 2027</h3>
+      <h3>18 ಫೆಬ್ರವರಿ 2027</h3>
       <p>ಬೆಳಿಗ್ಗೆ 10:09 – 11:57 ಶುಭ ವಿವಾಹ ಮುಹೂರ್ತ</p>
     </div>
 
@@ -796,7 +816,7 @@ footer p {
   </div>
 </section>
 
-<!-- FULL UNCROPPED PHOTO SLIDESHOW -->
+<!-- FULL UNCROPPED PHOTO SLIDESHOW (24 PHOTOS) -->
 <section class="gallery-wrapper">
   <div class="section" id="gallery">
     <span class="section-eyebrow">ಮಧುರ ನೆನಪುಗಳು</span>
@@ -819,7 +839,7 @@ footer p {
         </div>
 
         <div class="slide">
-          <img src="assets/images/Poojari2.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 2">
+          <img src="assets/images/Poojari2.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 2" loading="lazy">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 02</span>
             <div class="slide-caption">ಎರಡು ಹೃದಯಗಳು, ಒಂದೇ ಭರವಸೆ</div>
@@ -827,7 +847,7 @@ footer p {
         </div>
 
         <div class="slide">
-          <img src="assets/images/Poojari3.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 3">
+          <img src="assets/images/Poojari3.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 3" loading="lazy">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 03</span>
             <div class="slide-caption">ವಿಧಿ ಬರೆದ ಸುಂದರ ಬಂಧ</div>
@@ -835,10 +855,170 @@ footer p {
         </div>
 
         <div class="slide">
-          <img src="assets/images/Poojari4.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 4">
+          <img src="assets/images/Poojari4.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 4" loading="lazy">
           <div class="slide-caption-bar">
             <span class="slide-tag">ಅಧ್ಯಾಯ 04</span>
             <div class="slide-caption">ಜೀವನಪರ್ಯಂತ ಜೊತೆಯಾಗಿ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari5.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 5" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 05</span>
+            <div class="slide-caption">ಹಿರಿಯರ ಆಶೀರ್ವಾದದ ಶುಭ ಕ್ಷಣ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari6.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 6" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 06</span>
+            <div class="slide-caption">ಮಧುರ ನಗುವಿನ ಸವಿ ನೆನಪು</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari7.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 7" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 07</span>
+            <div class="slide-caption">ಪ್ರೀತಿ ತುಂಬಿದ ಸುಂದರ ನೋಟ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari8.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 8" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 08</span>
+            <div class="slide-caption">ಕುಟುಂಬದ ಸಂಭ್ರಮದ ನಡುವೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari9.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 9" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 09</span>
+            <div class="slide-caption">ಒಂದಾದ ಕನಸುಗಳ ಪಯಣ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari10.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 10" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 10</span>
+            <div class="slide-caption">ಸಂತಸದ ಮಧುರ ಘಳಿಗೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari11.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 11" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 11</span>
+            <div class="slide-caption">ನಂಬಿಕೆ ಮತ್ತು ಪ್ರೀತಿಯ ಸಂಗಮ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari12.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 12" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 12</span>
+            <div class="slide-caption">ಹೃದಯದಿಂದ ಹೃದಯಕ್ಕೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari13.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 13" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 13</span>
+            <div class="slide-caption">ಶುಭಾರಂಭದ ಸುಂದರ ಚಿಹ್ನೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari14.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 14" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 14</span>
+            <div class="slide-caption">ಆತ್ಮೀಯರ ಹಾರೈಕೆಯ ಸವಿ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari15.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 15" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 15</span>
+            <div class="slide-caption">ಅವಿಸ್ಮರಣೀಯ ಪ್ರೀತಿಯ ಕ್ಷಣ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari16.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 16" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 16</span>
+            <div class="slide-caption">ಸವಿ ನೆನಪುಗಳ ಸುವರ್ಣ ಪುಟ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari17.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 17" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 17</span>
+            <div class="slide-caption">ಜೊತೆಯಾಗಿ ಸಾಗುವ ಭರವಸೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari18.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 18" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 18</span>
+            <div class="slide-caption">ನಗುವಿನೊಂದಿಗೆ ಹೊಸ ಅಧ್ಯಾಯ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari19.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 19" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 19</span>
+            <div class="slide-caption">ಪವಿತ್ರ ಬಂಧದ ಸಂಭ್ರಮ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari20.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 20" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 20</span>
+            <div class="slide-caption">ಮರೆಯಲಾಗದ ಮಧುರ ನೆನಪು</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari21.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 21" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 21</span>
+            <div class="slide-caption">ಪ್ರೀತಿ ತುಂಬಿದ ಪ್ರತಿ ಹೆಜ್ಜೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari22.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 22" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 22</span>
+            <div class="slide-caption">ಆಶೀರ್ವಾದಗಳ ಸುಂದರ ಕ್ಷಣ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari23.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 23" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 23</span>
+            <div class="slide-caption">ಸಪ್ತಪದಿಯತ್ತ ಮೊದಲ ಹೆಜ್ಜೆ</div>
+          </div>
+        </div>
+
+        <div class="slide">
+          <img src="assets/images/Poojari24.JPG" alt="ಪೂಜಾರಿ ಮತ್ತು ಪುಷ್ಪ ನಿಶ್ಚಿತಾರ್ಥದ ಕ್ಷಣ 24" loading="lazy">
+          <div class="slide-caption-bar">
+            <span class="slide-tag">ಅಧ್ಯಾಯ 24</span>
+            <div class="slide-caption">ಎಂದೆಂದಿಗೂ ಒಂದಾಗಿ</div>
           </div>
         </div>
 
@@ -846,7 +1026,10 @@ footer p {
 
       <div class="gallery-controls">
         <button class="arrow" id="prevSlide" aria-label="ಹಿಂದಿನ ಚಿತ್ರ">‹</button>
-        <div class="dots" id="dots"></div>
+        <div class="dots-center">
+          <span class="slide-counter" id="slideCounter">01 / 24</span>
+          <div class="dots" id="dots"></div>
+        </div>
         <button class="arrow" id="nextSlide" aria-label="ಮುಂದಿನ ಚಿತ್ರ">›</button>
       </div>
     </div>
@@ -875,17 +1058,18 @@ footer p {
 </main>
 
 <footer>
-  <span class="section-eyebrow">ಶುಭ ವಿವಾಹ • 17 ಫೆಬ್ರವರಿ 2027</span>
+  <span class="section-eyebrow">ಶುಭ ವಿವಾಹ • 18 ಫೆಬ್ರವರಿ 2027</span>
   <h2>ಪೂಜಾರಿ &amp; ಪುಷ್ಪ</h2>
   <p>ಎರಡು ಜೀವಗಳು, ಒಂದೇ ಪಯಣ • ಪ್ರೀತಿಯಿಂದ ಸೆರೆಹಿಡಿದ ಕ್ಷಣಗಳು</p>
 </footer>
 
 <script>
 // ----------------------------------
-// PHOTO SLIDESHOW (4 PHOTOS)
+// PHOTO SLIDESHOW (24 PHOTOS)
 // ----------------------------------
 const slides = Array.from(document.querySelectorAll(".slide"));
 const dotsContainer = document.getElementById("dots");
+const slideCounter = document.getElementById("slideCounter");
 
 let currentSlide = 0;
 let galleryTimer;
@@ -902,6 +1086,12 @@ slides.forEach((slide, index) => {
 
 const dots = Array.from(dotsContainer.children);
 
+function updateCounter(index) {
+  const current = String(index + 1).padStart(2, "0");
+  const total = String(slides.length).padStart(2, "0");
+  slideCounter.textContent = `${current} / ${total}`;
+}
+
 function showSlide(index) {
   currentSlide = (index + slides.length) % slides.length;
 
@@ -913,6 +1103,7 @@ function showSlide(index) {
     dot.classList.toggle("active", i === currentSlide);
   });
 
+  updateCounter(currentSlide);
   restartGallery();
 }
 
@@ -929,6 +1120,8 @@ function restartGallery() {
     dots.forEach((dot, i) => {
       dot.classList.toggle("active", i === currentSlide);
     });
+
+    updateCounter(currentSlide);
   }, 3500);
 }
 
